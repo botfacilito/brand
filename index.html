@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botfacilito — Brand Guide</title>
+<meta name="description" content="Guía de marca oficial de Botfacilito. Identidad, logo, paleta de colores, tipografía, tono de voz y variables CSS/Tailwind.">
+<link rel="icon" type="image/png" href="/assets/logo-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bf-navy: #0B2545;
+    --bf-navy-dark: #061833;
+    --bf-navy-light: #143764;
+    --bf-teal: #2EC4B6;
+    --bf-green: #3DDC97;
+    --bf-white: #FFFFFF;
+    --bf-gray: #6B7280;
+    --bf-gray-900: #111827;
+    --bf-gray-700: #374151;
+    --bf-gray-500: #6B7280;
+    --bf-gray-300: #D1D5DB;
+    --bf-gray-100: #F3F4F6;
+    --bf-gradient: linear-gradient(135deg, #2EC4B6 0%, #3DDC97 100%);
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bf-white);
+    color: var(--bf-gray-900);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(11, 37, 69, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+  }
+  .nav.visible { transform: translateY(0); }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-brand {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: white;
+    margin-right: 1.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-brand span {
+    background: var(--bf-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav a:hover { color: white; background: rgba(255,255,255,0.08); }
+  .nav a.active { color: white; background: rgba(46,196,182,0.2); }
+
+  /* COVER */
+  .cover {
+    background: linear-gradient(135deg, var(--bf-navy-dark) 0%, var(--bf-navy) 50%, var(--bf-navy-dark) 100%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(46,196,182,0.10) 0%, transparent 60%);
+  }
+  .cover img {
+    width: 220px;
+    height: auto;
+    border-radius: 24px;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+    background: white;
+    padding: 1rem;
+  }
+  .cover h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 1;
+  }
+  .cover h1 span {
+    background: var(--bf-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cover p {
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .cover .version {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.35);
+    position: relative;
+    z-index: 1;
+  }
+  .cover .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.3);
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: bounce 2s infinite;
+  }
+  .cover .scroll-hint svg {
+    width: 20px;
+    height: 20px;
+    stroke: rgba(255,255,255,0.3);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+  .section-dark { background: var(--bf-gray-100); }
+  .section h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .section h2 .num {
+    color: var(--bf-teal);
+    font-size: 1rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .section h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 2rem 0 0.75rem;
+    color: var(--bf-navy);
+  }
+
+  .section p, .section li {
+    font-size: 1rem;
+    color: var(--bf-gray-700);
+    line-height: 1.7;
+  }
+  .divider {
+    width: 60px;
+    height: 4px;
+    background: var(--bf-gradient);
+    border-radius: 2px;
+    margin: 1rem 0 2rem;
+  }
+
+  /* ANIMATE ON SCROLL */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* COLOR PALETTE */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .color-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .color-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .color-swatch {
+    height: 100px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.75rem;
+    position: relative;
+  }
+  .color-swatch span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .color-info {
+    padding: 0.75rem;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .color-info .name {
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .color-info .hex {
+    font-size: 0.8rem;
+    color: var(--bf-gray-500);
+    font-family: 'Courier New', monospace;
+  }
+  .gradient-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+    grid-column: span 2;
+  }
+  .gradient-swatch {
+    height: 100px;
+    background: var(--bf-gradient);
+    display: flex;
+    align-items: flex-end;
+    padding: 0.75rem;
+  }
+  .gradient-swatch span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .copied-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--bf-navy);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 200;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .copied-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* TYPOGRAPHY */
+  .type-sample {
+    margin: 1.5rem 0;
+    padding: 2rem;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--bf-gray-300);
+  }
+  .type-sample .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--bf-gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .type-sample .demo { color: var(--bf-gray-900); }
+
+  /* LOGO RULES */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .logo-box {
+    border-radius: 12px;
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .logo-box:hover { transform: scale(1.02); }
+  .logo-box img {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+  }
+  .logo-box .tag {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .logo-box.light { background: var(--bf-white); border: 1px solid var(--bf-gray-300); }
+  .logo-box.light .tag { background: rgba(0,0,0,0.06); color: var(--bf-gray-700); }
+  .logo-box.dark { background: var(--bf-navy); }
+  .logo-box.dark .tag { background: rgba(255,255,255,0.15); color: white; }
+  .logo-box.gradient { background: var(--bf-gradient); }
+  .logo-box.gradient .tag { background: rgba(0,0,0,0.2); color: white; }
+  .logo-box.gray { background: var(--bf-gray-100); border: 1px solid var(--bf-gray-300); }
+  .logo-box.gray .tag { background: rgba(0,0,0,0.06); color: var(--bf-gray-700); }
+
+  /* VOICE TABLE */
+  .voice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+  }
+  .voice-table th, .voice-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--bf-gray-300);
+    font-size: 0.95rem;
+    color: var(--bf-gray-700);
+  }
+  .voice-table th {
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--bf-gray-500);
+  }
+  .do { color: #16a34a; font-weight: 700; }
+  .dont { color: #dc2626; font-weight: 700; }
+
+  /* DOWNLOAD BUTTON */
+  .download-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+  }
+  .logo-box:hover .download-btn { opacity: 1; }
+  .download-btn:hover { background: rgba(255,255,255,0.3); }
+  .download-btn svg { width: 16px; height: 16px; stroke: white; }
+  .logo-box.light .download-btn,
+  .logo-box.gray .download-btn { background: rgba(0,0,0,0.08); }
+  .logo-box.light .download-btn svg,
+  .logo-box.gray .download-btn svg { stroke: var(--bf-navy); }
+  .logo-box.light .download-btn:hover,
+  .logo-box.gray .download-btn:hover { background: rgba(0,0,0,0.15); }
+
+  /* VALUES */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .value-card {
+    background: white;
+    border: 1px solid var(--bf-gray-300);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .value-card:hover {
+    border-color: var(--bf-teal);
+    transform: translateY(-2px);
+  }
+  .value-card .icon {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .value-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--bf-navy);
+    margin-bottom: 0.5rem;
+  }
+  .value-card p {
+    font-size: 0.9rem;
+    color: var(--bf-gray-700);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--bf-navy-dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 0.85rem;
+  }
+  .footer img {
+    width: 70px;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+    background: white;
+    padding: 0.5rem;
+  }
+  .footer-links {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--bf-teal); }
+
+  @media (max-width: 640px) {
+    .cover h1 { font-size: 2.5rem; }
+    .cover img { width: 160px; }
+    .section { padding: 3rem 1.25rem; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .nav-inner { padding: 0 1rem; }
+    .gradient-card { grid-column: span 1; }
+  }
+
+  @media print {
+    .nav { display: none; }
+    .cover { min-height: auto; padding: 3rem 2rem; }
+    .section { padding: 2rem; }
+    .color-swatch, .gradient-swatch { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .fade-in { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">Bot<span>facilito</span></div>
+    <a href="#identidad">Identidad</a>
+    <a href="#logo">Logo</a>
+    <a href="#colores">Colores</a>
+    <a href="#tipografia">Tipografía</a>
+    <a href="#voz">Tono de Voz</a>
+    <a href="#aplicaciones">Aplicaciones</a>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="copied-toast" id="toast"></div>
+
+<!-- COVER -->
+<div class="cover">
+  <img src="/assets/logo.png" alt="Botfacilito Logo">
+  <h1>Bot<span>facilito</span></h1>
+  <p>Brand Guide</p>
+  <div class="version">Abril 2026 · v1.0</div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</div>
+
+<!-- 01. IDENTITY -->
+<div class="section fade-in" id="identidad">
+  <h2><span class="num">01 — Identidad</span>Quiénes Somos</h2>
+  <div class="divider"></div>
+  <p>Botfacilito es la plataforma que le permite a cualquier persona —la peluquera del barrio, el electricista, el dueño del taller, la mamá que vende tortas— armar su propio asistente de IA en WhatsApp en minutos. Sin código, sin equipo técnico, sin consultores. Y a un precio que su bolsillo real resista.</p>
+
+  <h3>Misión</h3>
+  <p>Que cualquier pyme o emprendedor de LATAM pueda tener un asistente de IA en WhatsApp en minutos — accesible, simple y con alma de amigo.</p>
+
+  <h3>Visión</h3>
+  <p>Un LATAM donde cada trabajador, emprendedor y pyme tiene un asistente personal en WhatsApp. Un amigo digital que le recuerda citas, le atiende clientes, le organiza el día. Donde la IA deja de ser privilegio de empresas grandes y se vuelve una herramienta tan natural como mandar un audio por WhatsApp.</p>
+
+  <h3>Tagline</h3>
+  <p style="font-size: 1.5rem; font-weight: 800; color: var(--bf-navy); margin-top: 0.5rem;">"Bots inteligentes, soluciones fáciles"</p>
+
+  <h3>Valores</h3>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="icon">🪓</div>
+      <h4>Simplicidad brutal</h4>
+      <p>Si una peluquera no puede armar su asistente sola, sin tutorial, sin sobrino técnico — fallamos.</p>
+    </div>
+    <div class="value-card">
+      <div class="icon">💰</div>
+      <h4>Accesibilidad radical</h4>
+      <p>Precio en pesos colombianos y mexicanos reales. Si no lo paga un taller del barrio, no es Botfacilito.</p>
+    </div>
+    <div class="value-card">
+      <div class="icon">🤗</div>
+      <h4>IA con alma de amigo</h4>
+      <p>Construimos amigos digitales, no agentes corporativos. Si suena a call center de banco, la rompimos.</p>
+    </div>
+    <div class="value-card">
+      <div class="icon">👷</div>
+      <h4>El común primero</h4>
+      <p>Peluqueros, electricistas, tenderos, emprendedoras. Esos son los dueños de Botfacilito, no el enterprise.</p>
+    </div>
+    <div class="value-card">
+      <div class="icon">🌎</div>
+      <h4>LATAM-first</h4>
+      <p>Español real de Colombia, México, Argentina. No traducimos modismos — los vivimos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 02. LOGO -->
+<div class="section section-dark fade-in" id="logo">
+  <h2><span class="num">02 — Logo</span>Uso del Logo</h2>
+  <div class="divider"></div>
+  <p>El logo de Botfacilito combina un robotcito sonriendo dentro de un bocadillo de WhatsApp con el wordmark "Botfacilito". Transmite tecnología (azul oscuro), facilidad (verde/teal) y cercanía (la sonrisa). <strong>Hacé click en cualquier variante para descargarla.</strong></p>
+
+  <div class="logo-grid">
+    <div class="logo-box light">
+      <img src="/assets/logo.png" alt="Logo principal">
+      <button class="download-btn" title="Descargar logo" data-filename="botfacilito-logo.png" data-src="/assets/logo.png"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
+      <span class="tag">Principal · Fondo claro</span>
+    </div>
+    <div class="logo-box dark">
+      <img src="/assets/logo-icon.png" alt="Isotipo">
+      <button class="download-btn" title="Descargar isotipo" data-filename="botfacilito-icon.png" data-src="/assets/logo-icon.png"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
+      <span class="tag">Isotipo · Fondo oscuro</span>
+    </div>
+    <div class="logo-box gradient">
+      <img src="/assets/logo-icon.png" alt="Isotipo sobre gradiente">
+      <button class="download-btn" title="Descargar isotipo" data-filename="botfacilito-icon.png" data-src="/assets/logo-icon.png"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
+      <span class="tag">Isotipo · Gradiente</span>
+    </div>
+    <div class="logo-box gray">
+      <img src="/assets/logo.png" alt="Logo sobre gris">
+      <button class="download-btn" title="Descargar logo" data-filename="botfacilito-logo.png" data-src="/assets/logo.png"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
+      <span class="tag">Principal · Fondo gris</span>
+    </div>
+  </div>
+
+  <h3>Reglas de uso</h3>
+  <table class="voice-table">
+    <tr><th style="width:35%">Regla</th><th>Detalle</th></tr>
+    <tr><td>Nombre</td><td><strong>"Botfacilito"</strong> — capital B, todo junto, "facilito" en minúscula. Nunca "BotFacilito", "Bot Facilito", "BOTFACILITO" o "botfacilito".</td></tr>
+    <tr><td>Espacio mínimo</td><td>Mantener al menos un 25% del ancho del logo como espacio libre alrededor.</td></tr>
+    <tr><td>Tamaño mínimo</td><td>120px de ancho para el logo completo. 32px para el isotipo (favicon, avatar).</td></tr>
+    <tr><td>Fondo preferido</td><td>Blanco o muy claro. Para fondos oscuros usar el isotipo, no el wordmark completo.</td></tr>
+    <tr><td>No distorsionar</td><td>No rotar, estirar, recortar, recolorar ni aplicar efectos (sombras, contornos, glow) al logo.</td></tr>
+    <tr><td>No componer encima de fotos</td><td>Si el fondo no es plano, usar contenedor blanco con padding mínimo del 20%.</td></tr>
+  </table>
+</div>
+
+<!-- 03. COLORS -->
+<div class="section fade-in" id="colores">
+  <h2><span class="num">03 — Colores</span>Paleta de Marca</h2>
+  <div class="divider"></div>
+  <p>La paleta refleja la dualidad del producto: <strong>azul oscuro</strong> para la base tecnológica (confianza, infraestructura), <strong>verde/teal</strong> en gradiente para lo amigable y "facilito". <strong>Hacé click en cualquier color para copiar el hex.</strong></p>
+
+  <h3>Colores primarios</h3>
+  <div class="palette">
+    <div class="color-card" data-color="#0B2545">
+      <div class="color-swatch" style="background: #0B2545;"><span>Primary</span></div>
+      <div class="color-info"><div class="name">BF Navy</div><div class="hex">#0B2545</div></div>
+    </div>
+    <div class="color-card" data-color="#2EC4B6">
+      <div class="color-swatch" style="background: #2EC4B6;"><span>Accent</span></div>
+      <div class="color-info"><div class="name">BF Teal</div><div class="hex">#2EC4B6</div></div>
+    </div>
+    <div class="color-card" data-color="#3DDC97">
+      <div class="color-swatch" style="background: #3DDC97;"><span>Accent</span></div>
+      <div class="color-info"><div class="name">BF Green</div><div class="hex">#3DDC97</div></div>
+    </div>
+    <div class="color-card" data-color="#FFFFFF">
+      <div class="color-swatch" style="background: #FFFFFF; border: 1px solid #ddd;"><span style="color: #888; text-shadow: none;">Base</span></div>
+      <div class="color-info"><div class="name">BF White</div><div class="hex">#FFFFFF</div></div>
+    </div>
+  </div>
+
+  <h3>Gradiente de marca</h3>
+  <div class="palette">
+    <div class="gradient-card" data-color="linear-gradient(135deg, #2EC4B6 0%, #3DDC97 100%)">
+      <div class="gradient-swatch"><span>BF Gradient</span></div>
+      <div class="color-info"><div class="name">Teal → Green</div><div class="hex">135deg #2EC4B6 → #3DDC97</div></div>
+    </div>
+  </div>
+
+  <h3>Variantes de Navy</h3>
+  <div class="palette">
+    <div class="color-card" data-color="#061833">
+      <div class="color-swatch" style="background: #061833;"><span>Dark</span></div>
+      <div class="color-info"><div class="name">Navy Dark</div><div class="hex">#061833</div></div>
+    </div>
+    <div class="color-card" data-color="#143764">
+      <div class="color-swatch" style="background: #143764;"><span>Light</span></div>
+      <div class="color-info"><div class="name">Navy Light</div><div class="hex">#143764</div></div>
+    </div>
+  </div>
+
+  <h3>Neutros</h3>
+  <div class="palette">
+    <div class="color-card" data-color="#111827">
+      <div class="color-swatch" style="background: #111827;"><span>900</span></div>
+      <div class="color-info"><div class="name">Gray 900</div><div class="hex">#111827</div></div>
+    </div>
+    <div class="color-card" data-color="#374151">
+      <div class="color-swatch" style="background: #374151;"><span>700</span></div>
+      <div class="color-info"><div class="name">Gray 700</div><div class="hex">#374151</div></div>
+    </div>
+    <div class="color-card" data-color="#6B7280">
+      <div class="color-swatch" style="background: #6B7280;"><span>500</span></div>
+      <div class="color-info"><div class="name">Gray 500</div><div class="hex">#6B7280</div></div>
+    </div>
+    <div class="color-card" data-color="#D1D5DB">
+      <div class="color-swatch" style="background: #D1D5DB;"><span style="color: #555; text-shadow: none;">300</span></div>
+      <div class="color-info"><div class="name">Gray 300</div><div class="hex">#D1D5DB</div></div>
+    </div>
+    <div class="color-card" data-color="#F3F4F6">
+      <div class="color-swatch" style="background: #F3F4F6; border: 1px solid #ddd;"><span style="color: #888; text-shadow: none;">100</span></div>
+      <div class="color-info"><div class="name">Gray 100</div><div class="hex">#F3F4F6</div></div>
+    </div>
+  </div>
+
+  <h3>Uso de colores</h3>
+  <table class="voice-table">
+    <tr><th>Color</th><th>Cuándo usarlo</th></tr>
+    <tr><td><span style="color: var(--bf-navy); font-weight: 700;">BF Navy</span></td><td>Fondos oscuros del hero, headers, texto principal en headings, navegación. El color "tecnológico" y "de confianza".</td></tr>
+    <tr><td><span style="color: var(--bf-teal); font-weight: 700;">BF Teal / Green</span></td><td>CTAs, links, highlights, acentos, estados activos. Gradiente para botones y heros. El color de "facilito".</td></tr>
+    <tr><td>White</td><td>Fondo principal de las páginas. Cards, modales, surfaces.</td></tr>
+    <tr><td><span style="color: var(--bf-gray-500); font-weight: 700;">Gray 500</span></td><td>Texto secundario, captions, placeholders, bordes sutiles.</td></tr>
+  </table>
+</div>
+
+<!-- 04. TYPOGRAPHY -->
+<div class="section section-dark fade-in" id="tipografia">
+  <h2><span class="num">04 — Tipografía</span>Inter</h2>
+  <div class="divider"></div>
+  <p>Inter es la tipografía única de Botfacilito. Diseñada para pantallas, con excelente legibilidad en todos los tamaños. Coincide con la default de shadcn/ui — la usamos en marketing, en el dashboard y en cualquier punto de contacto. <strong>Una sola fuente = simplicidad brutal.</strong></p>
+
+  <div class="type-sample">
+    <div class="label">Display — Inter 900 / 3rem</div>
+    <div class="demo" style="font-size: 3rem; font-weight: 900; letter-spacing: -0.02em;">Tu asistente en WhatsApp</div>
+  </div>
+  <div class="type-sample">
+    <div class="label">Heading 1 — Inter 800 / 2rem</div>
+    <div class="demo" style="font-size: 2rem; font-weight: 800;">Atendé clientes 24/7 con IA</div>
+  </div>
+  <div class="type-sample">
+    <div class="label">Heading 2 — Inter 700 / 1.5rem</div>
+    <div class="demo" style="font-size: 1.5rem; font-weight: 700;">Sin código, sin consultores</div>
+  </div>
+  <div class="type-sample">
+    <div class="label">Heading 3 — Inter 600 / 1.25rem</div>
+    <div class="demo" style="font-size: 1.25rem; font-weight: 600;">500 conversaciones IA al mes</div>
+  </div>
+  <div class="type-sample">
+    <div class="label">Body — Inter 400 / 1rem</div>
+    <div class="demo" style="font-size: 1rem; font-weight: 400;">Botfacilito conecta con tu WhatsApp Business y aprende de tu negocio en minutos. Respondé pedidos, agendá citas, recordá pagos — todo automático, todo en tu propia voz. Sin tener que aprender programación, sin contratar a nadie.</div>
+  </div>
+  <div class="type-sample">
+    <div class="label">Small / Caption — Inter 500 / 0.875rem</div>
+    <div class="demo" style="font-size: 0.875rem; font-weight: 500; color: var(--bf-gray-500);">Founding Member · 29.000 COP/mes · Precio vitalicio mientras seas cliente activo</div>
+  </div>
+
+  <h3>Escala tipográfica (Tailwind)</h3>
+  <table class="voice-table">
+    <tr><th>Nivel</th><th>Clase Tailwind</th><th>Peso</th></tr>
+    <tr><td>Display</td><td>text-5xl / text-4xl</td><td>font-black (900)</td></tr>
+    <tr><td>H1</td><td>text-3xl</td><td>font-extrabold (800)</td></tr>
+    <tr><td>H2</td><td>text-2xl</td><td>font-bold (700)</td></tr>
+    <tr><td>H3</td><td>text-xl</td><td>font-semibold (600)</td></tr>
+    <tr><td>Body</td><td>text-base</td><td>font-normal (400)</td></tr>
+    <tr><td>Small</td><td>text-sm</td><td>font-medium (500)</td></tr>
+    <tr><td>Caption</td><td>text-xs</td><td>font-medium (500)</td></tr>
+  </table>
+</div>
+
+<!-- 05. VOICE -->
+<div class="section fade-in" id="voz">
+  <h2><span class="num">05 — Tono de Voz</span>Cómo Hablamos</h2>
+  <div class="divider"></div>
+  <p>Botfacilito habla como un amigo colombiano que sabe de tecnología — amigable, cercano, colaborador, profesional. Hablamos de tú/vos, no de usted. Nunca como un vendedor de software empresarial, nunca como un call center de banco. Si suena a robot corporativo, la rompimos.</p>
+
+  <h3>Principios de voz</h3>
+  <table class="voice-table">
+    <tr><th>Principio</th><th>Significado</th></tr>
+    <tr><td><strong>Amigable</strong></td><td>Tono cálido, cercano, sin jerga corporativa. Como le hablás a un compadre o a tu mejor amiga del barrio. Emojis con criterio, no de relleno.</td></tr>
+    <tr><td><strong>Colombiano</strong></td><td>Español de la calle latinoamericana. Modismos vivos ("qué chimba", "parce", "dale", "listo"), pero sin caer en estereotipo. Adaptable a México, Argentina, Perú.</td></tr>
+    <tr><td><strong>Colaborador</strong></td><td>Hablamos como socios del cliente, no como proveedor. "Te ayudamos a", "armemos juntos", "lo configuramos". Nunca distantes ni paternalistas.</td></tr>
+    <tr><td><strong>Profesional</strong></td><td>Cercanía no es desorden. Datos claros, promesas que cumplimos, compromiso con resultados. Cuando hablamos de precios, integraciones o features — somos precisos.</td></tr>
+  </table>
+
+  <h3>Do's & Don'ts</h3>
+  <table class="voice-table">
+    <tr><th class="do">✓ Sí</th><th class="dont">✗ No</th></tr>
+    <tr><td>"Armá tu bot en 5 minutos, sin código"</td><td>"Implemente nuestra solución de inteligencia artificial conversacional"</td></tr>
+    <tr><td>"Cobrá con Nequi, Bold, PSE o tarjeta"</td><td>"Integración con múltiples pasarelas de pago colombianas"</td></tr>
+    <tr><td>"Tu bot atiende a tus clientes mientras dormís"</td><td>"Automatización 24/7 de su servicio al cliente vía IA"</td></tr>
+    <tr><td>"Probalo gratis, sin tarjeta"</td><td>"Solicite una demo personalizada con nuestro equipo comercial"</td></tr>
+    <tr><td>"¿Tenés un negocio en WhatsApp? Esto es para vos"</td><td>"Dirigido a Pymes y emprendedores del segmento LATAM"</td></tr>
+    <tr><td>"Listo, ya quedó configurado 🎉"</td><td>"La configuración ha sido completada exitosamente."</td></tr>
+    <tr><td>"Si te trabás, escribinos por WhatsApp"</td><td>"Ante cualquier inconveniente, contacte a nuestro equipo de soporte."</td></tr>
+  </table>
+</div>
+
+<!-- 06. APPLICATIONS -->
+<div class="section section-dark fade-in" id="aplicaciones">
+  <h2><span class="num">06 — Aplicaciones</span>Variables CSS & Tailwind</h2>
+  <div class="divider"></div>
+  <p>Para implementar la paleta en la landing, dashboard y cualquier producto Botfacilito:</p>
+
+  <div class="type-sample">
+    <div class="label">tailwind.config.js</div>
+<pre class="demo" style="font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.8; white-space: pre-wrap;">// theme.extend.colors
+bf: {
+  navy:  { DEFAULT: '#0B2545', dark: '#061833', light: '#143764' },
+  teal:  '#2EC4B6',
+  green: '#3DDC97',
+  white: '#FFFFFF',
+  gray:  {
+    100: '#F3F4F6', 300: '#D1D5DB', 500: '#6B7280',
+    700: '#374151', 900: '#111827'
+  }
+}
+
+// theme.extend.backgroundImage
+'bf-gradient': 'linear-gradient(135deg, #2EC4B6 0%, #3DDC97 100%)'
+
+// theme.extend.fontFamily
+sans: ['Inter', ...defaultTheme.fontFamily.sans]</pre>
+  </div>
+
+  <div class="type-sample">
+    <div class="label">CSS Custom Properties</div>
+<pre class="demo" style="font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.8; white-space: pre-wrap;">:root {
+  --bf-navy:       #0B2545;
+  --bf-navy-dark:  #061833;
+  --bf-navy-light: #143764;
+  --bf-teal:       #2EC4B6;
+  --bf-green:      #3DDC97;
+  --bf-white:      #FFFFFF;
+  --bf-gray-900:   #111827;
+  --bf-gray-700:   #374151;
+  --bf-gray-500:   #6B7280;
+  --bf-gray-300:   #D1D5DB;
+  --bf-gray-100:   #F3F4F6;
+  --bf-gradient:   linear-gradient(135deg, #2EC4B6 0%, #3DDC97 100%);
+}</pre>
+  </div>
+
+  <div class="type-sample">
+    <div class="label">Importar Inter (Google Fonts)</div>
+<pre class="demo" style="font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.8; white-space: pre-wrap;">&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"&gt;</pre>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <img src="/assets/logo-icon.png" alt="Botfacilito">
+  <p>Botfacilito Brand Guide v1.0 · Abril 2026</p>
+  <div class="footer-links">
+    <a href="https://botfacilito.com">botfacilito.com</a>
+    <a href="https://github.com/botfacilito/brand">GitHub</a>
+  </div>
+</div>
+
+<script>
+  // === NAV: show after scrolling past cover ===
+  const nav = document.getElementById('nav');
+  const cover = document.querySelector('.cover');
+
+  const navObserver = new IntersectionObserver(([entry]) => {
+    nav.classList.toggle('visible', !entry.isIntersecting);
+  }, { threshold: 0.1 });
+  navObserver.observe(cover);
+
+  // === SCROLL SPY ===
+  const sections = document.querySelectorAll('.section[id]');
+  const navLinks = document.querySelectorAll('.nav a');
+
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -70% 0px' });
+  sections.forEach(s => spyObserver.observe(s));
+
+  // === SMOOTH SCROLL ===
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // === FADE IN ON SCROLL ===
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+  // === TOAST ===
+  const toast = document.getElementById('toast');
+  let toastTimeout;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 1500);
+  }
+
+  // === DOWNLOAD LOGO ===
+  document.querySelectorAll('.download-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const src = btn.dataset.src;
+      const filename = btn.dataset.filename || 'botfacilito-logo.png';
+      fetch(src)
+        .then(r => r.blob())
+        .then(blob => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          a.click();
+          URL.revokeObjectURL(a.href);
+          showToast(`${filename} descargado`);
+        });
+    });
+  });
+
+  // === COPY COLOR TO CLIPBOARD ===
+  document.querySelectorAll('[data-color]').forEach(card => {
+    card.addEventListener('click', () => {
+      const color = card.dataset.color;
+      navigator.clipboard.writeText(color).then(() => {
+        showToast(`${color} copiado`);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
